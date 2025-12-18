@@ -1,0 +1,19 @@
+{
+  "name": "rahma-luxury-cars",
+  "version": "1.0.0",
+  "description": "Rahma Luxury Cars Website",
+  "scripts": {
+    "start": "http-server -p 3000 -o",
+    "dev": "http-server -p 3000 -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+
+
+
+
+
+
+

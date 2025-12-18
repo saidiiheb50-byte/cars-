@@ -20,6 +20,13 @@
         <title>Rahma Auto luxury cars</title>
     </head>
     <body id="body">
+        <!--==================== INTRO LOADER ====================-->
+        <div class="intro-loader" id="intro-loader">
+            <div class="intro-content">
+                <img src="assets/img/luxury.png" alt="Rahma Auto Logo" class="intro-logo">
+                <h1 class="intro-title">RAHMA AUTO</h1>
+            </div>
+        </div>
         <!--==================== HEADER ====================-->
         <header class="header" id="header">
             <nav class="nav container">
@@ -602,6 +609,32 @@
             <i class="ri-arrow-up-line"></i>
         </a>
 
+        <!--========== 3D VIEWER MODAL ==========-->
+        <div class="viewer-3d" id="viewer-3d">
+            <div class="viewer-3d__overlay"></div>
+            <div class="viewer-3d__container">
+                <button class="viewer-3d__close" id="viewer-3d-close">
+                    <i class="ri-close-line"></i>
+                </button>
+                <div class="viewer-3d__content">
+                    <!-- Spline 3D Model Container -->
+                    <div class="viewer-3d__spline-container" id="viewer-3d-spline-container" style="display: none;">
+                    </div>
+                    <!-- 3D GLB Model Container -->
+                    <div class="viewer-3d__glb-container" id="viewer-3d-glb-container" style="display: none;">
+                        <canvas id="glb-canvas"></canvas>
+                    </div>
+                    <!-- 2D Image Container (fallback) -->
+                    <div class="viewer-3d__image-container" id="viewer-3d-image-container">
+                        <img src="" alt="3D Car View" class="viewer-3d__image" id="viewer-3d-image">
+                    </div>
+                    <div class="viewer-3d__controls">
+                        <p class="viewer-3d__hint" id="viewer-3d-hint">Click and drag to rotate • Scroll to zoom</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!--=============== SCROLL REVEAL ===============-->
         <script src="assets/js/popup.js"></script>
 
@@ -614,8 +647,21 @@
         <!--=============== SWIPER JS ===============-->
         <script src="assets/js/swiper-bundle.min.js"></script>
 
+        <!--=============== SPLINE 3D ===============-->
+        <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.62/build/spline-viewer.js"></script>
+        <script>
+          // Wait for Spline to load
+          window.splineReady = false;
+          document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+              window.splineReady = true;
+              console.log('✅ Spline library ready');
+            }, 1000);
+          });
+        </script>
+
         <!--=============== MAIN JS ===============-->
-        <script src="assets/js/main.js"></script>
+        <script src="assets/js/main.js?v=6.1&t=20251218194803"></script>
 
     </body>
 </html>

@@ -1172,3 +1172,444 @@ img {
   }
 }
 
+/*=============== INTRO LOADER ===============*/
+.intro-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease-out, visibility 1s ease-out;
+  overflow: hidden;
+}
+
+.intro-loader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.intro-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  animation: logoAnimation 2s ease-out;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  filter: drop-shadow(0 8px 25px rgba(255, 215, 0, 0.6)) 
+          drop-shadow(0 4px 12px rgba(255, 223, 0, 0.5))
+          drop-shadow(0 2px 6px rgba(218, 165, 32, 0.4));
+}
+
+.intro-title {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 0.4rem;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: titleAnimation 2s ease-out 0.8s;
+  animation-fill-mode: forwards;
+  font-family: var(--body-font);
+  text-shadow: 0 4px 18px rgba(255, 215, 0, 0.7),
+               0 2px 10px rgba(255, 223, 0, 0.6),
+               0 1px 5px rgba(218, 165, 32, 0.5);
+}
+
+@keyframes logoAnimation {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+    filter: blur(10px);
+  }
+  50% {
+    transform: scale(1.2) rotate(0deg);
+    opacity: 0.8;
+    filter: blur(2px);
+  }
+  70% {
+    transform: scale(0.95) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes titleAnimation {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    letter-spacing: 0.2rem;
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(10px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.5rem;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* Hide body content during intro */
+body.intro-active {
+  overflow: hidden;
+}
+
+body.intro-active .header,
+body.intro-active .main,
+body.intro-active .footer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in;
+}
+
+body.intro-complete .header,
+body.intro-complete .main,
+body.intro-complete .footer {
+  opacity: 1;
+}
+
+/* Responsive intro */
+@media screen and (min-width: 968px) {
+  .intro-title {
+    font-size: 1rem;
+    letter-spacing: 0.5rem;
+  }
+  
+  .intro-logo {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .intro-content {
+    gap: 1rem;
+  }
+}
+
+/*=============== 3D VIEWER ===============*/
+.viewer-3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.viewer-3d.active {
+  display: flex !important;
+  opacity: 1;
+  pointer-events: all;
+}
+
+.viewer-3d__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.viewer-3d__container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-3d__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  transition: all 0.3s ease;
+}
+
+.viewer-3d__close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+.viewer-3d__content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 2000px;
+  position: relative;
+}
+
+.viewer-3d__image-container {
+  width: 100%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+.viewer-3d__spline-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.viewer-3d__spline-container spline-viewer,
+.viewer-3d__spline-container iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100%;
+  min-height: 100%;
+  border: none;
+  outline: none;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: transparent;
+}
+
+/* Hide Sketchfab UI elements */
+.viewer-3d__spline-container iframe {
+  pointer-events: auto;
+}
+
+/* Hide ALL Sketchfab UI elements */
+.viewer-icon-close,
+.viewer-icon-download,
+.viewer-icon-share,
+.icon.viewer-icon-close,
+.icon.viewer-icon-download,
+.icon.viewer-icon-share,
+.help.tooltip,
+.share,
+[data-action="open-share-overlay"],
+[class*="viewer-icon"],
+[class*="tooltip"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.viewer-3d__glb-container {
+  width: 100%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+#glb-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Loading state for 3D models */
+.model-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 215, 0, 0.8);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.model-loading p {
+  font-size: 1rem;
+  letter-spacing: 0.1rem;
+}
+
+/* Error state for 3D models */
+.model-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 2rem;
+}
+
+.model-error p {
+  font-size: 1rem;
+  letter-spacing: 0.1rem;
+}
+
+.viewer-3d__image-container:active {
+  cursor: grabbing;
+}
+
+.viewer-3d__image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+  display: block;
+}
+
+.viewer-3d__controls {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.viewer-3d__hint {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  letter-spacing: 0.1rem;
+}
+
+/* Make car images clickable */
+.featured__img {
+  cursor: pointer !important;
+  transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.featured__img:hover {
+  transform: scale(1.08);
+  filter: brightness(1.15);
+  box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+}
+
+/* Add visual indicator for clickable car images */
+.featured__card .featured__img {
+  cursor: pointer !important;
+}
+
+/* Highlight car images specifically */
+.featured__card img[src*="gas"],
+.featured__card img[src*="hybrid"],
+.featured__card img[src*="home"] {
+  cursor: pointer !important;
+  position: relative;
+}
+
+.featured__card img[src*="gas"]:hover,
+.featured__card img[src*="hybrid"]:hover,
+.featured__card img[src*="home"]:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+}
+
+/* Responsive 3D viewer */
+@media screen and (max-width: 768px) {
+  .viewer-3d__container {
+    width: 95%;
+    height: 95vh;
+  }
+  
+  .viewer-3d__close {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .viewer-3d__hint {
+    font-size: 0.75rem;
+  }
+}
+

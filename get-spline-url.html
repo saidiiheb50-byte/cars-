@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Spline Published URL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result-url {
+            color: #ffd700;
+            word-break: break-all;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+        
+        .copy-btn {
+            background: #ffd700;
+            color: #000;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        
+        .instructions {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Get Spline Published URL</h1>
+        
+        <div class="instructions">
+            <strong>For Community Files:</strong><br>
+            1. Open your Spline community file<br>
+            2. Look for "Share" or "Get Link" button<br>
+            3. Copy the published URL (starts with prod.spline.design or my.spline.design)<br>
+            4. Or paste your file URL below to convert it
+        </div>
+        
+        <div class="input-group">
+            <label for="fileUrl">Spline File URL:</label>
+            <input type="text" id="fileUrl" placeholder="https://app.spline.design/community/file/..." value="https://app.spline.design/community/file/aef16a97-0494-4dd4-97b3-a03ba22987ff">
+        </div>
+        
+        <button onclick="convertUrl()">Convert to Published URL</button>
+        
+        <div class="result" id="result">
+            <h3 style="color: #ffd700; margin-bottom: 0.5rem;">Published URL:</h3>
+            <div class="result-url" id="publishedUrl"></div>
+            <button class="copy-btn" onclick="copyUrl()">Copy URL</button>
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <strong>Next Step:</strong> Add this URL to <code>assets/js/main.js</code> in the <code>splineModels</code> object for the appropriate car image.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function convertUrl() {
+            const fileUrl = document.getElementById('fileUrl').value.trim();
+            
+            if (!fileUrl) {
+                alert('Please enter a Spline file URL');
+                return;
+            }
+            
+            // Extract file ID from various URL formats
+            let fileId = '';
+            
+            // Community file format
+            if (fileUrl.includes('/community/file/')) {
+                fileId = fileUrl.split('/community/file/')[1].split('?')[0].split('#')[0];
+            }
+            // Regular file format
+            else if (fileUrl.includes('/file/')) {
+                fileId = fileUrl.split('/file/')[1].split('?')[0].split('#')[0];
+            }
+            else {
+                alert('Invalid Spline URL format');
+                return;
+            }
+            
+            // Try different published URL formats
+            const possibleUrls = [
+                `https://prod.spline.design/${fileId}`,
+                `https://my.spline.design/${fileId}`,
+                `https://prod.spline.design/scenes/${fileId}`,
+            ];
+            
+            // Show the most likely URL
+            const publishedUrl = possibleUrls[0];
+            
+            document.getElementById('publishedUrl').textContent = publishedUrl;
+            document.getElementById('result').classList.add('show');
+            
+            // Also try to fetch to verify (optional)
+            console.log('Try this URL:', publishedUrl);
+            console.log('Alternative URLs:', possibleUrls.slice(1));
+        }
+        
+        function copyUrl() {
+            const url = document.getElementById('publishedUrl').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ URL copied! Now add it to assets/js/main.js');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('✅ URL copied!');
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
+

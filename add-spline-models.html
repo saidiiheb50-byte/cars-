@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spline Model URL Helper</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #ffd700;
+            font-size: 2rem;
+        }
+        
+        .car-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .car-item h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .car-item p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .output {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            display: none;
+        }
+        
+        .output.show {
+            display: block;
+        }
+        
+        .output pre {
+            color: #ffd700;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .copy-btn {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .instructions {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd700;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+        
+        .instructions h2 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .instructions ol {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Spline Model URL Helper</h1>
+        
+        <div class="instructions">
+            <h2>Quick Guide:</h2>
+            <ol>
+                <li>Get free car models from <strong>Sketchfab.com</strong> (search "luxury car", filter by Free)</li>
+                <li>Import the GLB file into <strong>Spline.design</strong></li>
+                <li>Click "Publish" in Spline and copy the URL</li>
+                <li>Paste the URL below for each car</li>
+                <li>Click "Generate Code" to get the updated JavaScript</li>
+            </ol>
+        </div>
+        
+        <div class="car-item">
+            <h3>Ferrari Laferrari (gas10.png)</h3>
+            <p>Image: assets/img/gas10.png</p>
+            <input type="text" id="gas10" placeholder="Paste your Spline URL here (e.g., https://prod.spline.design/...)">
+        </div>
+        
+        <div class="car-item">
+            <h3>Lamborghini Aventador (gas4.png)</h3>
+            <p>Image: assets/img/gas4.png</p>
+            <input type="text" id="gas4" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>Lamborghini Centenario (gas5.png)</h3>
+            <p>Image: assets/img/gas5.png</p>
+            <input type="text" id="gas5" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>McLaren 720s (gas11.png)</h3>
+            <p>Image: assets/img/gas11.png</p>
+            <input type="text" id="gas11" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>Mercedes AMG GT (gas8.png)</h3>
+            <p>Image: assets/img/gas8.png</p>
+            <input type="text" id="gas8" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>BMW i8 (hybrid1.png)</h3>
+            <p>Image: assets/img/hybrid1.png</p>
+            <input type="text" id="hybrid1" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>Mercedes AMG GT 63E (gas7.png)</h3>
+            <p>Image: assets/img/gas7.png</p>
+            <input type="text" id="gas7" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>Chevrolet Corvette (gas3.png)</h3>
+            <p>Image: assets/img/gas3.png</p>
+            <input type="text" id="gas3" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="car-item">
+            <h3>Audi R8 (gas2.png)</h3>
+            <p>Image: assets/img/gas2.png</p>
+            <input type="text" id="gas2" placeholder="Paste your Spline URL here">
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-primary" onclick="generateCode()">Generate Code</button>
+            <button class="btn-secondary" onclick="clearAll()">Clear All</button>
+        </div>
+        
+        <div class="output" id="output">
+            <h3 style="color: #ffd700; margin-bottom: 1rem;">Generated Code:</h3>
+            <pre id="codeOutput"></pre>
+            <button class="copy-btn" onclick="copyCode()">Copy to Clipboard</button>
+        </div>
+    </div>
+    
+    <script>
+        const carMapping = {
+            'gas10': 'gas10.png',
+            'gas4': 'gas4.png',
+            'gas5': 'gas5.png',
+            'gas11': 'gas11.png',
+            'gas8': 'gas8.png',
+            'hybrid1': 'hybrid1.png',
+            'gas7': 'gas7.png',
+            'gas3': 'gas3.png',
+            'gas2': 'gas2.png'
+        };
+        
+        function generateCode() {
+            let code = '  const splineModels = {\n';
+            let hasAnyUrl = false;
+            
+            for (const [id, filename] of Object.entries(carMapping)) {
+                const input = document.getElementById(id);
+                const url = input.value.trim();
+                const comment = getCarName(filename);
+                
+                if (url) {
+                    code += `    '${filename}': '${url}', // ${comment}\n`;
+                    hasAnyUrl = true;
+                } else {
+                    code += `    '${filename}': '', // ${comment}\n`;
+                }
+            }
+            
+            code += '  };';
+            
+            document.getElementById('codeOutput').textContent = code;
+            document.getElementById('output').classList.add('show');
+            
+            if (!hasAnyUrl) {
+                alert('⚠️ No URLs entered! Please add at least one Spline URL.');
+            }
+        }
+        
+        function getCarName(filename) {
+            const names = {
+                'gas10.png': 'Ferrari Laferrari',
+                'gas4.png': 'Lamborghini Aventador',
+                'gas5.png': 'Lamborghini Centenario',
+                'gas11.png': 'McLaren 720s',
+                'gas8.png': 'Mercedes AMG GT',
+                'hybrid1.png': 'BMW i8',
+                'gas7.png': 'Mercedes AMG GT 63E',
+                'gas3.png': 'Chevrolet Corvette',
+                'gas2.png': 'Audi R8'
+            };
+            return names[filename] || filename;
+        }
+        
+        function copyCode() {
+            const code = document.getElementById('codeOutput').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('✅ Code copied to clipboard! Now paste it into assets/js/main.js (replace the splineModels object)');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Failed to copy. Please select and copy manually.');
+            });
+        }
+        
+        function clearAll() {
+            if (confirm('Clear all URLs?')) {
+                Object.keys(carMapping).forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+                document.getElementById('output').classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
